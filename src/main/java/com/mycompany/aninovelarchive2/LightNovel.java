@@ -1,6 +1,7 @@
 package com.mycompany.aninovelarchive2;
 
 public class LightNovel extends itemKoleksi implements DapatDinilai, DapatDipinjam {
+    private static final long serialVersionUID = 1L;
     private int jumlahVolume;
     private String penulis;
     private double rating = 0;
@@ -9,7 +10,7 @@ public class LightNovel extends itemKoleksi implements DapatDinilai, DapatDipinj
     public LightNovel(String judul, String genre, int tahunRilis, int jumlahVolume, String penulis) throws Exception {
         super(judul, genre, tahunRilis);
         if (jumlahVolume <= 0 || penulis == null || penulis.trim().isEmpty()) {
-            totalKoleksi--; // objek batal dibuat, koreksi penghitung
+            totalKoleksi--;
             if (jumlahVolume <= 0) {
                 throw new Exception("Jumlah volume harus lebih dari 0!");
             }

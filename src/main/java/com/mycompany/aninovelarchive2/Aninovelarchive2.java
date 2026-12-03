@@ -39,10 +39,12 @@ public class Aninovelarchive2 {
         boolean isRunning = true;
 
         arsipManager.bukaSistem();
-        isiDataAwal(arsipManager);
+        if (!arsipManager.muatDataDariFile()) {
+            isiDataAwal(arsipManager);
+        }
 
         System.out.println("=================================================");
-        System.out.println("   Selamat Datang di AniNovelArchive (Modul 10)  ");
+        System.out.println("   Selamat Datang di AniNovelArchive (Modul 11)  ");
         System.out.println("=================================================");
 
         try {
@@ -54,8 +56,11 @@ public class Aninovelarchive2 {
                 System.out.println("4. Kelola Anggota (Demo HashMap & Agregasi)");
                 System.out.println("5. Peminjaman Koleksi (Demo Association)");
                 System.out.println("6. Beri Rating (Interface DapatDinilai)");
-                System.out.println("7. Keluar");
-                System.out.print("Pilih menu (1-7): ");
+                System.out.println("7. Baca File Log Transaksi (File I/O Teks)");
+                System.out.println("8. Simpan Data ke File (Serialization)");
+                System.out.println("9. Muat Data dari File (Deserialization)");
+                System.out.println("10. Simpan & Keluar");
+                System.out.print("Pilih menu (1-10): ");
 
                 try {
                     int pilihan = scanner.nextInt();
@@ -188,17 +193,33 @@ public class Aninovelarchive2 {
                             itemKoleksi dipilihRating = arsipManager.getKoleksiInt(noRating);
                             if (dipilihRating instanceof DapatDinilai) {
                                 ((DapatDinilai) dipilihRating).beriRating(nilai);
+                                TransaksiPeminjaman.catatLog("Rating: " + dipilihRating.getJudul() + " diberi nilai " + nilai + "/10");
                             } else {
                                 System.out.println("   -> Item ini tidak dapat dinilai.");
                             }
                         }
 
-                        case 7 -> {
+                        case 7 -> TransaksiPeminjaman.bacaLog();
+
+                        case 8 -> {
+                            arsipManager.simpanDataKeFile();
+                            TransaksiPeminjaman.catatLog("Data disimpan ke file (Serialization)");
+                        }
+
+                        case 9 -> {
+                            if (arsipManager.muatDataDariFile()) {
+                                TransaksiPeminjaman.catatLog("Data dimuat dari file (Deserialization)");
+                            }
+                        }
+
+                        case 10 -> {
+                            System.out.println("\nMenyimpan sesi sebelum keluar...");
+                            arsipManager.simpanDataKeFile();
                             isRunning = false;
                             System.out.println("\nTerima kasih telah menggunakan AniNovelArchive!");
                         }
 
-                        default -> System.out.println("Pilihan menu tidak valid. Silakan pilih 1-7.");
+                        default -> System.out.println("Pilihan menu tidak valid. Silakan pilih 1-10.");
                     }
                 } catch (InputMismatchException e) {
                     System.out.println("\n[FATAL ERROR] Input tidak valid! Anda harus memasukkan angka.");

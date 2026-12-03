@@ -1,6 +1,10 @@
 package com.mycompany.aninovelarchive2;
 
-public abstract class itemKoleksi {
+import java.io.Serializable;
+
+public abstract class itemKoleksi implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String judul;
     private String genre;
     private int tahunRilis;

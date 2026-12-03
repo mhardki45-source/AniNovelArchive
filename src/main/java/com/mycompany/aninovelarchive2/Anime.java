@@ -1,6 +1,7 @@
 package com.mycompany.aninovelarchive2;
 
 public class Anime extends itemKoleksi implements DapatDinilai {
+    private static final long serialVersionUID = 1L;
     private int jumlahEpisode;
     private String studio;
     private double rating = 0;
@@ -8,7 +9,7 @@ public class Anime extends itemKoleksi implements DapatDinilai {
     public Anime(String judul, String genre, int tahunRilis, int jumlahEpisode, String studio) throws Exception {
         super(judul, genre, tahunRilis);
         if (jumlahEpisode <= 0 || studio == null || studio.trim().isEmpty()) {
-            totalKoleksi--; // objek batal dibuat, koreksi penghitung
+            totalKoleksi--;
             if (jumlahEpisode <= 0) {
                 throw new Exception("Jumlah episode harus lebih dari 0!");
             }

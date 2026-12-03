@@ -1,5 +1,10 @@
 package com.mycompany.aninovelarchive2;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -82,5 +87,65 @@ public class ArsipManager {
 
     public int getJumlahKoleksi() {
         return daftarKoleksi.size();
+    }
+
+    private static final String FILE_DATA = "data_arsip.dat";
+
+    public void simpanDataKeFile() {
+        ObjectOutputStream mesinPembeku = null;
+        try {
+            FileOutputStream fileKeluar = new FileOutputStream(FILE_DATA);
+            mesinPembeku = new ObjectOutputStream(fileKeluar);
+
+            mesinPembeku.writeObject(this.daftarKoleksi);
+            mesinPembeku.writeObject(this.dataAnggota);
+
+            mesinPembeku.close();
+            System.out.println("-> [SYSTEM LOG] Seluruh data berhasil disimpan (Serialization) ke " + FILE_DATA
+                    + " (" + daftarKoleksi.size() + " koleksi, " + dataAnggota.size() + " anggota).");
+        } catch (Exception e) {
+            System.out.println("-> [SYSTEM ERROR] Gagal menyimpan data: " + e.getMessage());
+        } finally {
+            try {
+                if (mesinPembeku != null) {
+                    mesinPembeku.close();
+                }
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public boolean muatDataDariFile() {
+        File cekFile = new File(FILE_DATA);
+        if (!cekFile.exists()) {
+            System.out.println("-> [SYSTEM LOG] File " + FILE_DATA + " belum ada (kemungkinan pertama kali dijalankan).");
+            return false;
+        }
+        ObjectInputStream mesinPembangkit = null;
+        try {
+            FileInputStream fileMasuk = new FileInputStream(cekFile);
+            mesinPembangkit = new ObjectInputStream(fileMasuk);
+
+            this.daftarKoleksi = (ArrayList<itemKoleksi>) mesinPembangkit.readObject();
+            this.dataAnggota = (HashMap<String, Anggota>) mesinPembangkit.readObject();
+
+            itemKoleksi.totalKoleksi = this.daftarKoleksi.size();
+
+            mesinPembangkit.close();
+            System.out.println("-> [SYSTEM LOG] Data berhasil dimuat ulang (Deserialization) dari " + FILE_DATA
+                    + " (" + daftarKoleksi.size() + " koleksi, " + dataAnggota.size() + " anggota).");
+            return true;
+        } catch (Exception e) {
+            System.out.println("-> [SYSTEM ERROR] Gagal memuat data: " + e.getMessage());
+            return false;
+        } finally {
+            try {
+                if (mesinPembangkit != null) {
+                    mesinPembangkit.close();
+                }
+            } catch (Exception ignored) {
+            }
+        }
     }
 }
