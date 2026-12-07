@@ -55,6 +55,14 @@ public class LightNovel extends itemKoleksi implements DapatDinilai, DapatDipinj
     }
 
     @Override
+    public String getInfoTeks() {
+        return String.format("[LN]    %s | Vol: %d | Penulis: %s | Rating: %s | Status: %s",
+                super.getInfoTeks(), jumlahVolume, penulis,
+                rating == 0 ? "-" : String.valueOf(rating),
+                peminjam == null ? "Tersedia" : "Dipinjam " + peminjam);
+    }
+
+    @Override
     public int hitungEstimasiDurasi() {
         int jam = jumlahVolume * 3;
         System.out.println("   -> [Light Novel] Estimasi durasi baca '" + getJudul() + "': "

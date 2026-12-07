@@ -48,6 +48,13 @@ public class Anime extends itemKoleksi implements DapatDinilai {
     }
 
     @Override
+    public String getInfoTeks() {
+        return String.format("[ANIME] %s | Eps: %d | Studio: %s | Rating: %s",
+                super.getInfoTeks(), jumlahEpisode, studio,
+                rating == 0 ? "-" : String.valueOf(rating));
+    }
+
+    @Override
     public int hitungEstimasiDurasi() {
         int menit = jumlahEpisode * 24;
         System.out.println("   -> [Anime] Estimasi durasi tonton '" + getJudul() + "': "

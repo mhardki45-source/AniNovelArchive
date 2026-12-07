@@ -89,6 +89,51 @@ public class ArsipManager {
         return daftarKoleksi.size();
     }
 
+    public String getNamaSistem() {
+        return namaSistem;
+    }
+
+    public int getJumlahAnggota() {
+        return dataAnggota.size();
+    }
+
+    public String getSemuaKoleksiTeks() {
+        if (daftarKoleksi.isEmpty()) {
+            return "Belum ada koleksi yang tersimpan.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < daftarKoleksi.size(); i++) {
+            sb.append(i + 1).append(". ").append(daftarKoleksi.get(i).getInfoTeks()).append("\n");
+        }
+        return sb.toString();
+    }
+
+    public String cariKoleksiLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaKoleksiTeks();
+        }
+        String kunci = kataKunci.trim().toLowerCase();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < daftarKoleksi.size(); i++) {
+            itemKoleksi k = daftarKoleksi.get(i);
+            if (k.getJudul().toLowerCase().contains(kunci) || k.getGenre().toLowerCase().contains(kunci)) {
+                sb.append(i + 1).append(". ").append(k.getInfoTeks()).append("\n");
+            }
+        }
+        if (sb.length() == 0) {
+            return "Tidak ada koleksi yang cocok dengan kata kunci: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
+    }
+
+    public String getSemuaAnggotaTeks() {
+        StringBuilder sb = new StringBuilder("Total Anggota Terdaftar: " + dataAnggota.size() + "\n");
+        for (Anggota a : dataAnggota.values()) {
+            sb.append("- NPM: ").append(a.getNpm()).append(" | Nama: ").append(a.getNama()).append("\n");
+        }
+        return sb.toString();
+    }
+
     private static final String FILE_DATA = "data_arsip.dat";
 
     public void simpanDataKeFile() {

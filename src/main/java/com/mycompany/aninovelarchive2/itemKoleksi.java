@@ -57,5 +57,9 @@ public abstract class itemKoleksi implements Serializable {
         System.out.printf("Judul: %-25s | Genre: %-12s | Tahun: %d", judul, genre, tahunRilis);
     }
 
+    public String getInfoTeks() {
+        return String.format("Judul: %-22s | Genre: %-10s | Tahun: %d", judul, genre, tahunRilis);
+    }
+
     public abstract int hitungEstimasiDurasi();
 }
