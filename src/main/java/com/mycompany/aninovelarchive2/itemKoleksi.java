@@ -1,6 +1,7 @@
 package com.mycompany.aninovelarchive2;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public abstract class itemKoleksi implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -10,6 +11,10 @@ public abstract class itemKoleksi implements Serializable {
     private int tahunRilis;
 
     public static int totalKoleksi = 0;
+
+    private String sinopsis = "";
+    private LocalDate tanggalDitambahkan = LocalDate.now();
+    private boolean favorit = false;
 
     public itemKoleksi(String judul, String genre, int tahunRilis) throws Exception {
         if (judul == null || judul.trim().isEmpty()) {
@@ -55,6 +60,35 @@ public abstract class itemKoleksi implements Serializable {
 
     public void tampilkanInfo() {
         System.out.printf("Judul: %-25s | Genre: %-12s | Tahun: %d", judul, genre, tahunRilis);
+    }
+
+    public String getSinopsis() {
+        return sinopsis == null ? "" : sinopsis;
+    }
+
+    public void setSinopsis(String sinopsis) {
+        this.sinopsis = sinopsis;
+    }
+
+    public LocalDate getTanggalDitambahkan() {
+        return tanggalDitambahkan;
+    }
+
+    public void setTanggalDitambahkan(LocalDate tanggalDitambahkan) {
+        this.tanggalDitambahkan = tanggalDitambahkan;
+    }
+
+    public boolean isFavorit() {
+        return favorit;
+    }
+
+    public void setFavorit(boolean favorit) {
+        this.favorit = favorit;
+    }
+
+    @Override
+    public String toString() {
+        return judul;
     }
 
     public String getInfoTeks() {

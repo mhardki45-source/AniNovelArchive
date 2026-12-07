@@ -7,10 +7,16 @@ public class Anggota implements Serializable {
 
     private String npm;
     private String nama;
+    private String email;
 
     public Anggota(String npm, String nama) {
+        this(npm, nama, "-");
+    }
+
+    public Anggota(String npm, String nama, String email) {
         this.npm = npm;
         this.nama = nama;
+        this.email = email;
     }
 
     public String getNpm() {
@@ -19,5 +25,14 @@ public class Anggota implements Serializable {
 
     public String getNama() {
         return nama;
+    }
+
+    public String getEmail() {
+        return email == null ? "-" : email;
+    }
+
+    @Override
+    public String toString() {
+        return npm + " - " + nama + " (" + getEmail() + ")";
     }
 }

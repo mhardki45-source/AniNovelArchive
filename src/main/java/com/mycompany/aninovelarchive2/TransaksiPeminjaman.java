@@ -50,6 +50,22 @@ public class TransaksiPeminjaman {
         }
     }
 
+    public static String getLogTeks() {
+        File fileLog = new File(FILE_LOG);
+        if (!fileLog.exists()) {
+            return "Belum ada log transaksi.";
+        }
+        StringBuilder sb = new StringBuilder();
+        try (Scanner mesinBaca = new Scanner(fileLog)) {
+            while (mesinBaca.hasNextLine()) {
+                sb.append(mesinBaca.nextLine()).append("\n");
+            }
+        } catch (FileNotFoundException e) {
+            return "Gagal membuka file log.";
+        }
+        return sb.length() == 0 ? "Log masih kosong." : sb.toString();
+    }
+
     public static void bacaLog() {
         System.out.println("\n--- Riwayat Log Transaksi ---");
         File fileLog = new File(FILE_LOG);

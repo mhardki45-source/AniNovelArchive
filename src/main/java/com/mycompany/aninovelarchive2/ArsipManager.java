@@ -6,7 +6,9 @@ import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 
 public class ArsipManager {
     private String namaSistem;
@@ -87,6 +89,62 @@ public class ArsipManager {
 
     public int getJumlahKoleksi() {
         return daftarKoleksi.size();
+    }
+
+    public List<itemKoleksi> getDaftarKoleksi() {
+        return new ArrayList<>(daftarKoleksi);
+    }
+
+    public List<Anggota> getDaftarAnggota() {
+        List<Anggota> hasil = new ArrayList<>(dataAnggota.values());
+        hasil.sort(Comparator.comparing(Anggota::getNpm));
+        return hasil;
+    }
+
+    public boolean judulSudahAda(String judul, itemKoleksi kecuali) {
+        for (itemKoleksi k : daftarKoleksi) {
+            if (k != kecuali && k.getJudul().equalsIgnoreCase(judul.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean npmSudahAda(String npm) {
+        return dataAnggota.containsKey(npm);
+    }
+
+    public void hapusKoleksi(itemKoleksi k) {
+        if (daftarKoleksi.remove(k)) {
+            itemKoleksi.totalKoleksi--;
+        }
+    }
+
+    public List<itemKoleksi> cariLive(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getDaftarKoleksi();
+        }
+        String kunci = kataKunci.trim().toLowerCase();
+        List<itemKoleksi> hasil = new ArrayList<>();
+        for (itemKoleksi k : daftarKoleksi) {
+            if (k.getJudul().toLowerCase().contains(kunci) || k.getGenre().toLowerCase().contains(kunci)) {
+                hasil.add(k);
+            }
+        }
+        return hasil;
+    }
+
+    public List<itemKoleksi> cariGenreList(String genre) throws KoleksiTidakDitemukanException {
+        List<itemKoleksi> hasil = new ArrayList<>();
+        for (itemKoleksi k : daftarKoleksi) {
+            if (k.getGenre().equalsIgnoreCase(genre.trim())) {
+                hasil.add(k);
+            }
+        }
+        if (hasil.isEmpty()) {
+            throw new KoleksiTidakDitemukanException("Koleksi dengan genre '" + genre + "' tidak terdaftar.");
+        }
+        return hasil;
     }
 
     public String getNamaSistem() {
